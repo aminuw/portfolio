@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion de Factures - Amine AGNAOU</title>
+  <link rel="icon" href="./assets/images/logo.ico" type="image/png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: hsl(240, 20%, 6%);
+      color: hsl(0, 0%, 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Header avec Gradient */
+    header {
+      background: linear-gradient(135deg, hsl(330, 80%, 65%), hsl(350, 75%, 55%));
+      padding: 4rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+      opacity: 0.3;
+    }
+
+    header .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: white;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    header p {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: rgba(255, 255, 255, 0.95);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* Section Présentation */
+    .presentation {
+      padding: 4rem 0;
+      text-align: center;
+    }
+
+    .presentation h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, hsl(330, 80%, 70%), hsl(350, 75%, 60%));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .presentation p {
+      font-size: 1.1rem;
+      color: hsl(240, 10%, 75%);
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* Fonctionnalités */
+    .features {
+      padding: 4rem 0;
+      background: hsla(240, 15%, 12%, 0.5);
+    }
+
+    .features h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(135deg, hsl(330, 80%, 70%), hsl(350, 75%, 60%));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .feature-card {
+      background: hsla(240, 15%, 15%, 0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid hsla(0, 0%, 100%, 0.08);
+      border-radius: 1rem;
+      padding: 2rem;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, hsla(330, 80%, 65%, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 32px hsla(330, 80%, 65%, 0.2);
+      border-color: hsla(330, 80%, 65%, 0.4);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-card::after {
+      content: '✓';
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, hsl(330, 80%, 65%), hsl(350, 75%, 55%));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .feature-card p {
+      font-size: 1rem;
+      color: hsl(240, 10%, 85%);
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Technologies */
+    .tech-section {
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    .tech-section h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 600;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, hsl(330, 80%, 70%), hsl(350, 75%, 60%));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tech-badges {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .tech-badge {
+      background: linear-gradient(135deg, hsl(330, 80%, 65%), hsl(350, 75%, 55%));
+      padding: 0.75rem 1.75rem;
+      border-radius: 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px hsla(330, 80%, 65%, 0.3);
+    }
+
+    .tech-badge:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 24px hsla(330, 80%, 65%, 0.5);
+    }
+
+    /* Screenshots Gallery */
+    .screenshots {
+      padding: 4rem 0;
+    }
+
+    .screenshots h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(135deg, hsl(330, 80%, 70%), hsl(350, 75%, 60%));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .screenshot-card {
+      background: hsla(240, 15%, 15%, 0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid hsla(0, 0%, 100%, 0.08);
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .screenshot-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 40px hsla(330, 80%, 65%, 0.3);
+      border-color: hsla(330, 80%, 65%, 0.5);
+    }
+
+    .screenshot-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .screenshot-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .screenshot-info {
+      padding: 1.5rem;
+    }
+
+    .screenshot-info h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      color: hsl(330, 80%, 70%);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    /* Boutons */
+    .buttons-container {
+      text-align: center;
+      padding: 3rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, hsl(330, 80%, 65%), hsl(350, 75%, 55%));
+      color: white;
+      box-shadow: 0 8px 24px hsla(330, 80%, 65%, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px hsla(330, 80%, 65%, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: hsl(330, 80%, 70%);
+      border: 2px solid hsl(330, 80%, 65%);
+    }
+
+    .btn-outline:hover {
+      background: hsla(330, 80%, 65%, 0.1);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px hsla(330, 80%, 65%, 0.2);
+    }
+
+    /* Footer */
+    footer {
+      background: hsla(240, 15%, 12%, 0.85);
+      border-top: 1px solid hsla(0, 0%, 100%, 0.08);
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.95rem;
+      color: hsl(240, 10%, 75%);
+      margin-bottom: 0.5rem;
+    }
+
+    footer a {
+      color: hsl(330, 80%, 70%);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: hsl(330, 80%, 80%);
+      text-decoration: underline;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .feature-card,
+    .screenshot-card {
+      animation: fadeInUp 0.6s ease-out backwards;
+    }
+
+    .feature-card:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .feature-card:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .feature-card:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    .feature-card:nth-child(4) {
+      animation-delay: 0.4s;
+    }
+
+    .screenshot-card:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .screenshot-card:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .screenshot-card:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    .screenshot-card:nth-child(4) {
+      animation-delay: 0.4s;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+
+      header {
+        padding: 3rem 0;
+      }
+
+      .features-grid,
+      .screenshots-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .buttons-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <h1>Gestion de Factures</h1>
+      <p>Solution complète et moderne pour la gestion de vos factures en PHP. Interface intuitive, génération
+        automatique et stockage sécurisé.</p>
+    </div>
+  </header>
+
+  <!-- Présentation -->
+  <section class="presentation">
+    <div class="container">
+      <h2>Présentation du Projet</h2>
+      <p>
+        Bienvenue sur ma plateforme de gestion de factures. Conçue pour offrir une expérience simple et efficace,
+        elle permet de gérer vos factures en toute sérénité. Que vous soyez un professionnel ou un particulier,
+        cette solution s'adapte à vos besoins pour vous faire gagner du temps et de l'énergie.
+      </p>
+    </div>
+  </section>
+
+  <!-- Fonctionnalités -->
+  <section class="features">
+    <div class="container">
+      <h2>Fonctionnalités Principales</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <p>Création de factures via un formulaire intuitif et complet</p>
+        </div>
+        <div class="feature-card">
+          <p>Génération automatique de factures au format PDF</p>
+        </div>
+        <div class="feature-card">
+          <p>Visualisation et téléchargement des factures existantes</p>
+        </div>
+        <div class="feature-card">
+          <p>Suppression rapide et sécurisée des factures obsolètes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technologies -->
+  <section class="tech-section">
+    <div class="container">
+      <h2>Technologies Utilisées</h2>
+      <div class="tech-badges">
+        <span class="tech-badge">PHP</span>
+        <span class="tech-badge">HTML5</span>
+        <span class="tech-badge">CSS3</span>
+        <span class="tech-badge">JavaScript</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Captures d'écran -->
+  <section class="screenshots">
+    <div class="container">
+      <h2>Captures d'Écran</h2>
+      <div class="screenshots-grid">
+        <a href="./assets/images/facture_formulaire.png" class="screenshot-card" target="_blank">
+          <img src="./assets/images/facture_formulaire.png" alt="Formulaire de facture" />
+          <div class="screenshot-info">
+            <h3>Formulaire Facture</h3>
+          </div>
+        </a>
+
+        <a href="./assets/images/liste_facture.png" class="screenshot-card" target="_blank">
+          <img src="./assets/images/liste_facture.png" alt="Liste des factures" />
+          <div class="screenshot-info">
+            <h3>Liste des Factures</h3>
+          </div>
+        </a>
+
+        <a href="./assets/images/supp_facture.png" class="screenshot-card" target="_blank">
+          <img src="./assets/images/supp_facture.png" alt="Suppression de facture" />
+          <div class="screenshot-info">
+            <h3>Suppression Facture</h3>
+          </div>
+        </a>
+
+        <a href="./assets/images/contact_facture.png" class="screenshot-card" target="_blank">
+          <img src="./assets/images/contact_facture.png" alt="Contact facture" />
+          <div class="screenshot-info">
+            <h3>Contact Facture</h3>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Boutons -->
+  <div class="buttons-container">
+    <a href="index.html" class="btn btn-primary">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 10H5M5 10L10 5M5 10L10 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+      Retour au portfolio
+    </a>
+    <a href="https://github.com/aminuw/factures" target="_blank" class="btn btn-outline">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M10 2C5.58 2 2 5.58 2 10c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0018 10c0-4.42-3.58-8-8-8z"
+          fill="currentColor" />
+      </svg>
+      Voir sur GitHub
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Amine AGNAOU - Gestion de Factures</p>
+      <p>Tous droits réservés</p>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Portfolio - Amine AGNAOU</title>
+  <!--
+    - favicon
+  -->
+  <link href="./assets/images/logo.ico" rel="shortcut icon" type="image/x-icon" />
+  <!--
+    - custom css link
+  -->
+  <link href="./assets/css/style.css" rel="stylesheet" />
+  <!--
+    - google font link
+  -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <!--
+    - #MAIN
+  -->
+  <main>
+    <!--
+      - #SIDEBAR
+    -->
+    <aside class="sidebar" data-sidebar="">
+      <div class="sidebar-info">
+        <figure class="avatar-box">
+          <img alt="Amine Agnaou" src="./assets/images/amine_avatar.png" width="80" />
+        </figure>
+        <div class="info-content">
+          <h1 class="name" title="Amine Agnaou">Amine Agnaou</h1>
+          <p class="title">Étudiant en deuxième année BTS SIO</p>
+        </div>
+        <button class="info_more-btn" data-sidebar-btn="">
+          <span>Afficher contact</span>
+          <ion-icon name="chevron-down"></ion-icon>
+        </button>
+      </div>
+      <div class="sidebar-info_more">
+        <div class="separator"></div>
+        <ul class="contacts-list">
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Email</p>
+              <a class="contact-link" href="mailto:agnaouamine17@gmail.com">agnaouamine17@gmail.com</a>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="calendar-outline"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Date de naissance</p>
+              <time datetime="2006-06-19">19 juin 2006</time>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Localisation</p>
+              <address>Orléans, France</address>
+            </div>
+          </li>
+        </ul>
+        <div class="separator"></div>
+
+        <ul class="social-list">
+          <li class="social-item">
+            <a class="social-link" href="https://github.com/aminuw" rel="noopener" target="_blank">
+              <ion-icon name="logo-github"></ion-icon>
+            </a>
+          </li>
+          <li class="social-item">
+            <a class="social-link" href="https://www.linkedin.com/in/amineagnaou/" rel="noopener" target="_blank">
+              <ion-icon name="logo-linkedin"></ion-icon>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </aside>
+    <!--
+      - #main-content
+    -->
+    <div class="main-content">
+      <!--
+        - #NAVBAR
+      -->
+      <nav class="navbar">
+        <ul class="navbar-list">
+          <li class="navbar-item">
+            <button class="navbar-link active" data-nav-link="">Bio</button>
+          </li>
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link="">CV</button>
+          </li>
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link="">Portfolio</button>
+          </li>
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link="">Contact</button>
+          </li>
+        </ul>
+      </nav>
+      <!--
+        - #ABOUT
+      -->
+      <article class="about active" data-page="bio">
+        <header>
+          <h2 class="h2 article-title">A propos de moi</h2>
+        </header>
+        <section class="about-text">
+          <p>
+            Moi c'est Amine, j'ai 19 ans et je suis en BTS SIO option SLAM à Orléans. J'aime tout ce qui touche au
+            développement, surtout quand je peux créer des applis utiles ou des sites bien propres.
+          </p>
+          <p>
+            Mon objectif, c'est de créer des projets utiles, bien pensés, avec ma touche perso. Que ce soit pour un
+            site, une appli ou une base de données, je veux que le résultat soit propre, clair et surtout agréable à
+            utiliser. J'aime bosser sur des trucs concrets, tester, apprendre, et voir le progrès au fil du temps.
+          </p>
+        </section>
+        <!--
+          - service
+        -->
+        <section class="service">
+          <h3 class="h3 service-title">Ce que je fais</h3>
+          <ul class="service-list">
+            <li class="service-item">
+              <div class="service-icon-box">
+                <img alt="design icon" src="./assets/images/icon-design.svg" width="40" />
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Web design</h4>
+                <p class="service-item-text">
+                  Création de maquettes et de prototypes pour des sites web et applications. Réalisation de sites
+                  vitrines pour présenter des entreprises ou des projets.
+                </p>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-icon-box">
+                <img alt="Web development icon" src="./assets/images/icon-dev.svg" width="40" />
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Front-end / Développement Web</h4>
+                <p class="service-item-text">
+                  Programmation en HTML, CSS, JavaScript, PHP et CMS (WordPress). Création de sites web dynamiques.
+                </p>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-icon-box">
+                <img alt="mobile app icon" src="./assets/images/log.png" width="40" />
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Back-end & BDD</h4>
+                <p class="service-item-text">
+                  Programmation en PHP, JavaScript, SQL et création de bases de données.
+                </p>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-icon-box">
+                <img alt="camera icon" src="./assets/images/icon-app.svg" width="40" />
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Applications Mobiles</h4>
+                <p class="service-item-text">
+
+                </p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!--
+          - testimonials modal
+        -->
+        <div class="modal-container" data-modal-container="">
+          <div class="overlay" data-overlay=""></div>
+          <button class="modal-close-btn" data-modal-close-btn="">
+            <ion-icon name="close-outline"></ion-icon>
+          </button>
+        </div>
+      </article>
+      <!--
+        - #RESUME
+      -->
+      <article class="resume" data-page="cv">
+        <header>
+          <h2 class="h2 article-title">Mon CV</h2>
+          <a href="https://www.dropbox.com/scl/fi/xtt6v9nmajfpfjg8bnsid/AGNAOU_CV.pdf?rlkey=t872uqta8l11f0ssommd291jn&st=o3z2p7pc&dl=1"
+            class="cv-download-btn" target="_blank" rel="noopener noreferrer">
+            <ion-icon name="download-outline"></ion-icon>
+            <span>Télécharger mon CV</span>
+          </a>
+        </header>
+        <section class="timeline">
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+            <h3 class="h3">Formations</h3>
+          </div>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">BTS SIO option SLAM</h4>
+              <span>2024 — 2026</span>
+              <p class="timeline-text">
+                Lycée Benjamin Franklin, 45000 Orléans.
+              </p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">BAC STI2D option SIN</h4>
+              <span>2023 — 2024</span>
+              <p class="timeline-text">
+                Lycée Benjamin Franklin, 45000 Orléans.
+              </p>
+            </li>
+
+          </ol>
+        </section>
+        <section class="timeline">
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+            <h3 class="h3">Experiences</h3>
+          </div>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Stagiaire Développeur d'Applications PHP</h4>
+              <span>Mai 2025 - Juillet 2025 — SmartUp, 45000 Orléans</span>
+              <p class="timeline-text" style="color: white;">
+                • Analyse des besoins pour la gestion et le suivi des téléphones en réparation<br>
+                • Conception d'une base de données relationnelle (MySQL) adaptée aux processus internes<br>
+                • Développement d'une application web en PHP avec interface utilisateur simplifiée<br>
+                • Sensibilisation à la confidentialité et au respect des données personnelles (RGPD)<br>
+                • Travail en mode Agile : planification en sprints, suivi des tâches, ajustements selon retours
+                utilisateurs<br>
+                • Intégration des fonctionnalités CRUD (ajout, modification, suppression, recherche des appareils)<br>
+                • Tests et validation des fonctionnalités avec l'équipe sur site
+              </p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Emploi étudiant</h4>
+              <span>Juillet 2024 - Exocentre, 45000 Orléans</span>
+              <p class="timeline-text" style="color: white;">
+                • Mise en rayon<br>
+                • Facing des rayons<br>
+                • Service de caisse<br>
+                • Renseignement clientèle
+              </p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Stage d'observation</h4>
+              <span>Février 2020 - Carrefour, 45100 Orléans</span>
+              <p class="timeline-text" id="stage-observation" style="color: white;">
+                • Mise en rayon<br>
+                • Facing des rayons<br>
+                • Préparation de commande<br>
+                • Nettoyage surface vente
+              </p>
+            </li>
+          </ol>
+        </section>
+        <section class="skill">
+          <h3 class="h3 skills-title" style="color: white;">Compétences Techniques</h3>
+          <ul class="skills-list content-card">
+            <li class="skills-item">
+              <h5 class="h5" style="color: var(--vegas-gold);">Front-end</h5>
+              <p style="color: white;">HTML5, CSS3, JavaScript, Java POO, PHP, WordPress</p>
+            </li>
+            <li class="skills-item">
+              <h5 class="h5" style="color: var(--vegas-gold);">Back-end</h5>
+              <p style="color: white;">PHP, SQL, JMerise</p>
+            </li>
+            <li class="skills-item">
+              <h5 class="h5" style="color: var(--vegas-gold);">EDI</h5>
+              <p style="color: white;">Visual Studio Code, Eclipse</p>
+            </li>
+            <li class="skills-item">
+              <h5 class="h5" style="color: var(--vegas-gold);">Projets agiles</h5>
+              <p style="color: white;">Scrum, Trello</p>
+            </li>
+          </ul>
+        </section>
+      </article>
+      <!--
+        - #PORTFOLIO
+      -->
+      <article class="portfolio" data-page="portfolio">
+        <header>
+          <h2 class="h2 article-title">Portfolio</h2>
+        </header>
+        <section class="projects">
+          <div class="filter-select-box">
+            <button class="filter-select" data-select="">
+
+
+              <div class="select-icon">
+
+              </div>
+            </button>
+          </div>
+          <ul class="project-list">
+
+            <li class="project-item active" data-category="" data-filter-item="">
+              <a href="crm.html" class="project-link">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                  <img alt="finance" loading="lazy" src="./assets/images/index.png" />
+                </figure>
+                <h3 class="project-title">Projet CRM</h3>
+                <p class="project-category">Développement web + gestion BDD</p>
+              </a>
+            </li>
+
+
+            <li class="project-item active" data-category="" data-filter-item="">
+              <a href="facture.html" class="project-link">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                  <img alt="finance" loading="lazy" src="./assets/images/facture_accueil.png" />
+                </figure>
+                <h3 class="project-title">Gestion de factures</h3>
+                <p class="project-category">Full-stack + gestion stockage local</p>
+              </a>
+            </li>
+
+          </ul>
+        </section>
+      </article>
+      <!--
+        - #BLOG
+      -->
+
+      <!--
+        - #CONTACT
+      -->
+      <article class="contact" data-page="contact">
+        <header>
+          <h2 class="h2 article-title">Contact</h2>
+        </header>
+
+        <section class="contact-intro">
+          <p>
+            Une question ? Un projet en tête ? N'hésitez pas à me contacter ! Je serai ravi d'échanger avec vous.
+            Remplissez le formulaire ci-dessous et je vous répondrai dans les plus brefs délais.
+          </p>
+        </section>
+
+        <section class="contact-content">
+          <div class="contact-info-cards">
+            <div class="contact-info-card">
+              <div class="card-icon-box">
+                <ion-icon name="mail-outline"></ion-icon>
+              </div>
+              <div class="card-content">
+                <h4 class="h4">Email</h4>
+                <a href="mailto:agnaouamine17@gmail.com">agnaouamine17@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="card-icon-box">
+                <ion-icon name="location-outline"></ion-icon>
+              </div>
+              <div class="card-content">
+                <h4 class="h4">Localisation</h4>
+                <address>Orléans, France</address>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="card-icon-box">
+                <ion-icon name="logo-linkedin"></ion-icon>
+              </div>
+              <div class="card-content">
+                <h4 class="h4">LinkedIn</h4>
+                <a href="https://www.linkedin.com/in/amineagnaou/" target="_blank" rel="noopener">@amineagnaou</a>
+              </div>
+            </div>
+          </div>
+
+          <form action="https://formspree.io/f/xrbnyzan" method="POST" class="contact-form" data-form="">
+            <div class="form-row">
+              <div class="input-wrapper">
+                <label for="fullname" class="form-label">Nom complet *</label>
+                <input type="text" name="fullname" id="fullname" class="form-input" placeholder="Jean Dupont" required
+                  data-form-input="" />
+                <div class="input-indicator"></div>
+              </div>
+
+              <div class="input-wrapper">
+                <label for="email" class="form-label">Adresse email *</label>
+                <input type="email" name="email" id="email" class="form-input" placeholder="jean.dupont@exemple.fr"
+                  required data-form-input="" />
+                <div class="input-indicator"></div>
+              </div>
+            </div>
+
+            <div class="input-wrapper">
+              <label for="subject" class="form-label">Sujet</label>
+              <input type="text" name="subject" id="subject" class="form-input" placeholder="Demande de collaboration"
+                data-form-input="" />
+              <div class="input-indicator"></div>
+            </div>
+
+            <div class="input-wrapper">
+              <label for="message" class="form-label">Message *</label>
+              <textarea name="message" id="message" class="form-input"
+                placeholder="Bonjour, je souhaite discuter d'un projet avec vous..." rows="8" required
+                data-form-input=""></textarea>
+              <div class="input-indicator"></div>
+            </div>
+
+            <button class="form-btn" type="submit" data-form-btn="" disabled>
+              <ion-icon name="paper-plane"></ion-icon>
+              <span>Envoyer le message</span>
+            </button>
+          </form>
+        </section>
+      </article>
+    </div>
+  </main>
+  <!--
+    - custom js link
+  -->
+  <script src="./assets/js/script.js"></script>
+  <!--
+    - ionicon link
+  -->
+  <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js" type="module"></script>
+  <script nomodule="" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

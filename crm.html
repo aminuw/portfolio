@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./assets/css/style.css" rel="stylesheet" />
+    <link rel="icon" href="./assets/images/logo.ico" type="image/png">
+    <title>Projet CRM - Amine AGNAOU</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: hsl(240, 20%, 6%);
+            color: hsl(0, 0%, 100%);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, hsl(240, 70%, 60%), hsl(280, 60%, 50%));
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto 1rem;
+            line-height: 1.8;
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 2rem;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding: 0.5rem;
+        }
+
+        .tech-badge {
+            background: hsla(0, 0%, 100%, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid hsla(0, 0%, 100%, 0.2);
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: white;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tech-badge:hover {
+            background: hsla(0, 0%, 100%, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 40px;
+            height: 40px;
+            border: 2px solid hsl(240, 70%, 70%);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out, opacity 0.15s;
+            opacity: 0.8;
+            mix-blend-mode: difference;
+        }
+
+        .custom-cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: hsl(240, 70%, 70%);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+
+        .custom-cursor.hover {
+            transform: scale(1.5);
+            background: hsla(240, 70%, 70%, 0.15);
+            opacity: 1;
+        }
+
+        body {
+            cursor: none;
+        }
+
+        a,
+        button,
+        img {
+            cursor: none;
+        }
+
+        /* Main Content */
+        main {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 600;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, hsl(240, 70%, 70%), hsl(280, 60%, 60%));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Screenshot Cards */
+        .screenshot {
+            background: hsla(240, 15%, 15%, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid hsla(0, 0%, 100%, 0.08);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screenshot::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, hsla(240, 70%, 60%, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .screenshot:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 32px hsla(240, 70%, 60%, 0.2),
+                0 0 60px hsla(240, 70%, 60%, 0.1);
+            border-color: hsla(240, 70%, 60%, 0.4);
+        }
+
+        .screenshot:hover::before {
+            opacity: 1;
+        }
+
+        .screenshot img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 0 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid hsla(0, 0%, 100%, 0.1);
+            transition: transform 0.4s ease;
+            position: relative;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .screenshot a {
+            display: block;
+            text-decoration: none;
+        }
+
+        .screenshot a:hover img {
+            transform: scale(1.02);
+        }
+
+        .screenshot h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            color: hsl(240, 70%, 70%);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .screenshot p {
+            font-size: 1rem;
+            color: hsl(240, 10%, 75%);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            background: hsla(240, 15%, 12%, 0.85);
+            border-top: 1px solid hsla(0, 0%, 100%, 0.08);
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            color: hsl(240, 10%, 75%);
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: hsl(240, 70%, 70%);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            color: hsl(240, 70%, 80%);
+            text-decoration: underline;
+        }
+
+        /* Button */
+        .back-button-container {
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, hsl(240, 70%, 60%), hsl(280, 60%, 50%));
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 24px hsla(240, 70%, 60%, 0.3);
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .back-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 36px hsla(240, 70%, 60%, 0.5),
+                0 0 50px hsla(240, 70%, 60%, 0.3);
+        }
+
+        .back-button:active {
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            header {
+                padding: 3rem 0;
+            }
+
+            main {
+                padding: 2rem 0;
+            }
+
+            .screenshot {
+                padding: 1.5rem;
+            }
+
+            .tech-stack {
+                gap: 0.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .screenshot {
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .screenshot:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .screenshot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .screenshot:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .screenshot:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .screenshot:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>Projet CRM</h1>
+            <p>Découvrez mon projet de gestion de la relation client développé avec des technologies modernes.</p>
+            <p>Ce système CRM complet permet de gérer efficacement les clients, leurs informations et leurs
+                interactions.</p>
+            <div class="tech-stack">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">PHP</span>
+                <span class="tech-badge">MySQL</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="screenshot">
+                <h2>Page d'accueil</h2>
+                <a href="./assets/images/index.png" target="_blank" rel="noopener">
+                    <img src="./assets/images/index.png" alt="Page d'accueil du CRM">
+                </a>
+                <p>La page d'accueil offre une interface intuitive et conviviale, permettant aux utilisateurs de
+                    naviguer facilement entre les différentes sections du projet. Elle met en avant les fonctionnalités
+                    principales et propose un accès rapide aux outils essentiels.</p>
+            </section>
+
+            <section class="screenshot">
+                <h2>Formulaire d'ajout client</h2>
+                <a href="./assets/images/ajoutclient.png" target="_blank" rel="noopener">
+                    <img src="./assets/images/ajoutclient.png" alt="Formulaire d'ajout de client">
+                </a>
+                <p>Le formulaire d'ajout client est conçu pour être simple et rapide à remplir. Il permet d'enregistrer
+                    de nouveaux clients en fournissant leurs informations de manière sécurisée et structurée.</p>
+            </section>
+
+            <section class="screenshot">
+                <h2>Liste des clients</h2>
+                <a href="./assets/images/liste.png" target="_blank" rel="noopener">
+                    <img src="./assets/images/liste.png" alt="Liste des clients">
+                </a>
+                <p>La liste des clients centralise toutes les informations importantes. Elle affiche les données clés de
+                    chaque client avec des options de gestion, offrant une vue d'ensemble claire et organisée.</p>
+            </section>
+
+            <section class="screenshot">
+                <h2>Modification d'un client</h2>
+                <a href="./assets/images/modif.png" target="_blank" rel="noopener">
+                    <img src="./assets/images/modif.png" alt="Modification d'un client">
+                </a>
+                <p>La page de modification permet de mettre à jour les informations des clients existants. Interface
+                    claire et intuitive pour modifier rapidement les données nécessaires.</p>
+            </section>
+
+            <section class="screenshot">
+                <h2>Suppression d'un client</h2>
+                <a href="./assets/images/supp.png" target="_blank" rel="noopener">
+                    <img src="./assets/images/supp.png" alt="Suppression d'un client">
+                </a>
+                <p>La fonctionnalité de suppression permet de retirer les clients obsolètes de la base de données avec
+                    une confirmation de sécurité pour éviter les suppressions accidentelles.</p>
+            </section>
+        </div>
+    </main>
+
+    <div class="back-button-container">
+        <a href="index.html" class="back-button">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 10H5M5 10L10 5M5 10L10 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            Retour au portfolio
+        </a>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Pour plus d'informations, visitez le projet sur <a href="https://github.com/aminuw/projetCRM"
+                    target="_blank">GitHub</a>.</p>
+            <p>&copy; 2025 Amine AGNAOU - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        class CustomCursor {
+            constructor() {
+                this.cursor = document.createElement('div');
+                this.cursorDot = document.createElement('div');
+                this.mouseX = 0;
+                this.mouseY = 0;
+                this.cursorX = 0;
+                this.cursorY = 0;
+                this.init();
+            }
+
+            init() {
+                this.cursor.className = 'custom-cursor';
+                this.cursorDot.className = 'custom-cursor-dot';
+                document.body.appendChild(this.cursor);
+                document.body.appendChild(this.cursorDot);
+
+                document.addEventListener('mousemove', (e) => {
+                    this.mouseX = e.clientX;
+                    this.mouseY = e.clientY;
+                });
+
+                // Hover effects
+                const interactiveElements = document.querySelectorAll('a, button, img, .tech-badge');
+                interactiveElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => this.cursor.classList.add('hover'));
+                    el.addEventListener('mouseleave', () => this.cursor.classList.remove('hover'));
+                });
+
+                this.animate();
+            }
+
+            animate() {
+                this.cursorX += (this.mouseX - this.cursorX) * 0.15;
+                this.cursorY += (this.mouseY - this.cursorY) * 0.15;
+
+                this.cursor.style.left = this.cursorX + 'px';
+                this.cursor.style.top = this.cursorY + 'px';
+                this.cursorDot.style.left = this.mouseX + 'px';
+                this.cursorDot.style.top = this.mouseY + 'px';
+
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+
+        // Initialize cursor
+        document.addEventListener('DOMContentLoaded', () => {
+            new CustomCursor();
+        });
+    </script>
+</body>
+
+</html>
